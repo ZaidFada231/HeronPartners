@@ -291,3 +291,22 @@ import heronblack from "../assets/heron-partners-black.png";
   }
 </style>
 
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const hamburger = document.getElementById("hamburger");
+    const mobileMenu = document.getElementById("mobile-menu");
+    const closeBtn = document.getElementById("close-overlay");
+
+    const openMenu = () => mobileMenu?.classList.add("open");
+    const closeMenu = () => mobileMenu?.classList.remove("open");
+
+    hamburger?.addEventListener("click", openMenu);
+    closeBtn?.addEventListener("click", closeMenu);
+
+    // Close the menu when a link inside it is tapped
+    mobileMenu
+      ?.querySelectorAll("a")
+      .forEach((link) => link.addEventListener("click", closeMenu));
+  });
+</script>
+
